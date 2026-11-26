@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PakProperty & Construction Calc</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta name="theme-color" content="#0f766e">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
         body { background: #cbd5e1; display: flex; justify-content: center; padding: 10px; }
@@ -11,6 +15,8 @@
         .header { background: #0f766e; color: white; padding: 18px; text-align: center; }
         .header h1 { font-size: 20px; }
         .header p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+        .install-bar { background: #fef3c7; color: #92400e; padding: 8px 12px; font-size: 12px; text-align: center; border-bottom: 1px solid #fde68a; display: flex; justify-content: space-between; align-items: center; }
+        .install-btn { background: #0f766e; color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer; width: auto; margin: 0; }
         .nav { display: flex; gap: 6px; padding: 10px; background: #e2e8f0; position: sticky; top: 0; }
         .nav a { flex: 1; text-align: center; background: #0f766e; color: white; text-decoration: none; padding: 8px 4px; border-radius: 8px; font-size: 12px; font-weight: bold; }
         .card { background: white; margin: 12px; padding: 16px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
@@ -31,13 +37,17 @@
         <p>Lahore Plot Area, Construction Cost & Commission Tool</p>
     </div>
 
+    <div class="install-bar" id="installBar">
+        <span>📲 Save this calculator as an app on your phone!</span>
+        <button class="install-btn" id="installBtn" onclick="installPWA()">Install</button>
+    </div>
+
     <div class="nav">
         <a href="#sec-area">📐 Area</a>
         <a href="#sec-build">🧱 Build Cost</a>
         <a href="#sec-deal">🤝 Deal / Tax</a>
     </div>
 
-    <!-- 1. AREA CONVERTER -->
     <div class="card" id="sec-area">
         <h2>1. Marla / Kanal / Sq. Ft. Converter</h2>
         <label>City Standard</label>
@@ -59,7 +69,6 @@
         <div class="res" id="outArea">Click "Convert Area" to see results.</div>
     </div>
 
-    <!-- 2. CONSTRUCTION COST -->
     <div class="card" id="sec-build">
         <h2>2. House Construction Cost (PKR)</h2>
         <label>Plot Size (Lahore 225 Sq. Ft. Marla)</label>
@@ -78,7 +87,6 @@
         <div class="res" id="outBuild">Click "Calculate Construction Cost" to see estimate.</div>
     </div>
 
-    <!-- 3. COMMISSION & TAX -->
     <div class="card" id="sec-deal">
         <h2>3. Commission & Transfer Calculator</h2>
         <label>Property Price (PKR)</label>
@@ -100,6 +108,25 @@
 </div>
 
 <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    function installPWA() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+        } else {
+            alert("To install: Tap your browser's Menu (⋮ or Share) and select 'Add to Home screen' or 'Install app'!");
+        }
+    }
+
     function doArea() {
         var std = parseFloat(document.getElementById('std').value);
         var val = parseFloat(document.getElementById('val').value) || 0;
