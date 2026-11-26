@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakProperty & Construction Calc</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background: #cbd5e1; display: flex; justify-content: center; padding: 10px; }
+        .app { width: 100%; max-width: 430px; background: #f1f5f9; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .header { background: #0f766e; color: white; padding: 18px; text-align: center; }
+        .header h1 { font-size: 20px; }
+        .header p { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+        .nav { display: flex; gap: 6px; padding: 10px; background: #e2e8f0; position: sticky; top: 0; }
+        .nav a { flex: 1; text-align: center; background: #0f766e; color: white; text-decoration: none; padding: 8px 4px; border-radius: 8px; font-size: 12px; font-weight: bold; }
+        .card { background: white; margin: 12px; padding: 16px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .card h2 { font-size: 16px; color: #115e59; margin-bottom: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 6px; }
+        label { display: block; font-size: 12px; font-weight: bold; color: #475569; margin: 8px 0 4px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+        button { width: 100%; margin-top: 12px; padding: 11px; background: #0f766e; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .res { margin-top: 12px; background: #f0fdfa; border: 1px solid #99f6e4; padding: 10px; border-radius: 8px; font-size: 13px; line-height: 1.7; color: #0f172a; }
+        .promo { background: #1e293b; color: white; margin: 12px; padding: 14px; border-radius: 12px; text-align: center; }
+        .promo a { display: inline-block; margin-top: 8px; background: #f59e0b; color: #0f172a; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 13px; }
+        .footer { text-align: center; font-size: 11px; color: #64748b; padding: 10px; }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <h1>🏗️ PakProperty & Build Calc</h1>
+        <p>Lahore Plot Area, Construction Cost & Commission Tool</p>
+    </div>
+
+    <div class="nav">
+        <a href="#sec-area">📐 Area</a>
+        <a href="#sec-build">🧱 Build Cost</a>
+        <a href="#sec-deal">🤝 Deal / Tax</a>
+    </div>
+
+    <!-- 1. AREA CONVERTER -->
+    <div class="card" id="sec-area">
+        <h2>1. Marla / Kanal / Sq. Ft. Converter</h2>
+        <label>City Standard</label>
+        <select id="std">
+            <option value="225">Lahore / Punjab (225 Sq. Ft. / Marla)</option>
+            <option value="250">Islamabad / CDA (250 Sq. Ft. / Marla)</option>
+            <option value="272.25">Karachi / Revenue (272.25 Sq. Ft. / Marla)</option>
+        </select>
+        <label>Enter Value</label>
+        <input type="number" id="val" value="5">
+        <label>Unit</label>
+        <select id="unit">
+            <option value="marla">Marla</option>
+            <option value="kanal">Kanal (20 Marlas)</option>
+            <option value="sqft">Square Feet (Sq. Ft.)</option>
+            <option value="sqyd">Square Yards (Gaz)</option>
+        </select>
+        <button onclick="doArea()">Convert Area</button>
+        <div class="res" id="outArea">Click "Convert Area" to see results.</div>
+    </div>
+
+    <!-- 2. CONSTRUCTION COST -->
+    <div class="card" id="sec-build">
+        <h2>2. House Construction Cost (PKR)</h2>
+        <label>Plot Size (Lahore 225 Sq. Ft. Marla)</label>
+        <select id="plot">
+            <option value="3">3 Marla House (~1,150 Sq. Ft. Covered)</option>
+            <option value="5" selected>5 Marla House (~1,950 Sq. Ft. Covered)</option>
+            <option value="10">10 Marla House (~3,500 Sq. Ft. Covered)</option>
+            <option value="20">1 Kanal House (~6,200 Sq. Ft. Covered)</option>
+        </select>
+        <label>Construction Quality</label>
+        <select id="quality">
+            <option value="grey">Grey Structure Only (Bricks, Cement, Steel, Labor)</option>
+            <option value="complete">Complete Turnkey (A-Grade Finishing)</option>
+        </select>
+        <button onclick="doBuild()">Calculate Construction Cost</button>
+        <div class="res" id="outBuild">Click "Calculate Construction Cost" to see estimate.</div>
+    </div>
+
+    <!-- 3. COMMISSION & TAX -->
+    <div class="card" id="sec-deal">
+        <h2>3. Commission & Transfer Calculator</h2>
+        <label>Property Price (PKR)</label>
+        <input type="number" id="price" value="15000000">
+        <label>Agent Commission (%)</label>
+        <input type="number" id="comm" value="1" step="0.1">
+        <label>Govt Transfer / Tax (%)</label>
+        <input type="number" id="tax" value="3" step="0.1">
+        <button onclick="doDeal()">Calculate Deal Breakdown</button>
+        <div class="res" id="outDeal">Click "Calculate Deal Breakdown" to see numbers.</div>
+    </div>
+
+    <div class="promo">
+        <div style="font-size:12px; color:#cbd5e1;">Real Estate Dealer? Capture buyer leads 24/7 automatically.</div>
+        <a href="https://streamlit.app" target="_blank">🤖 Open 24/7 AI Property Assistant</a>
+    </div>
+
+    <div class="footer">Developed by Ajmal Tech Solutions • Lahore</div>
+</div>
+
+<script>
+    function doArea() {
+        var std = parseFloat(document.getElementById('std').value);
+        var val = parseFloat(document.getElementById('val').value) || 0;
+        var unit = document.getElementById('unit').value;
+        var sqft = (unit === 'marla') ? val * std : (unit === 'kanal') ? val * 20 * std : (unit === 'sqyd') ? val * 9 : val;
+        var marla = sqft / std;
+        var kanal = marla / 20;
+        var sqyd = sqft / 9;
+        document.getElementById('outArea').innerHTML =
+            "<b>Marlas:</b> " + marla.toFixed(2) + "<br>" +
+            "<b>Kanals:</b> " + kanal.toFixed(3) + "<br>" +
+            "<b>Square Feet:</b> " + Math.round(sqft).toLocaleString() + "<br>" +
+            "<b>Square Yards (Gaz):</b> " + sqyd.toFixed(2);
+    }
+
+    function doBuild() {
+        var marla = parseInt(document.getElementById('plot').value);
+        var q = document.getElementById('quality').value;
+        var cov = { 3: 1150, 5: 1950, 10: 3500, 20: 6200 }[marla];
+        var rate = (q === 'grey') ? 2750 : 5400;
+        var cost = (cov * rate) / 100000;
+        document.getElementById('outBuild').innerHTML =
+            "<b>Covered Area:</b> " + cov.toLocaleString() + " Sq. Ft.<br>" +
+            "<b>Total Estimated Cost:</b> PKR " + cost.toFixed(2) + " Lac<br>" +
+            "<b>Bricks Needed:</b> " + Math.round(cov * 26).toLocaleString() + " Bricks<br>" +
+            "<b>Cement Bags:</b> " + Math.round(cov * 0.42).toLocaleString() + " Bags<br>" +
+            "<b>Steel (Saria):</b> " + (cov * 0.0038).toFixed(2) + " Tons";
+    }
+
+    function doDeal() {
+        var p = parseFloat(document.getElementById('price').value) || 0;
+        var c = p * ((parseFloat(document.getElementById('comm').value) || 0) / 100);
+        var t = p * ((parseFloat(document.getElementById('tax').value) || 0) / 100);
+        document.getElementById('outDeal').innerHTML =
+            "<b>Property Price:</b> PKR " + Math.round(p).toLocaleString() + "<br>" +
+            "<b>Agent Commission:</b> PKR " + Math.round(c).toLocaleString() + "<br>" +
+            "<b>Govt Tax / Duty:</b> PKR " + Math.round(t).toLocaleString() + "<br>" +
+            "<b>Total Buyer Cost:</b> PKR " + Math.round(p + c + t).toLocaleString();
+    }
+</script>
+</body>
+</html>
